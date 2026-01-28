@@ -2,12 +2,29 @@
 
 
 {% block titulo %}
-    {{ titulo }}
+{{ titulo }}
 {% endblock titulo %}
 
 
 
 {% block contenido %}
-    <h1>{{ encabezado }}</h1>
+{% include 'menu.html' %}
+<div class="container">
+    <div class="row my-4">
+        <h1 class="text-center">{{ encabezado }}</h1>
+        {% for item in peliculas %}
+        <div class="col m-2 text-center">
+            <div class="card h-100" style="width: 18rem;">
+                <div class="card-header img-fluid"><img src="..." class="card-img-top" alt="..."></div>
+                <div class="card-body"><span class="fs-4 fw-bold">{{ item.title }}</span><h5 class="card-title"></h5>
+                    <p class="card-text">{{ item.overview }}</p>
+                </div>
+                <div class="card-footer"><a href="#" class="btn btn-primary">Go somewhere</a></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+</div>
+</div>
 {% endblock contenido %}
-    
